@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Aetos Defense Cybersecurity Theme - Military Futuristic */
+    --background: 0 0% 3%;
+    --foreground: 82 82% 85%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 82 82% 85%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 82 82% 85%;
+
+    /* Verde exército militar - Primary brand color */
+    --primary: 82 82% 21%;
+    --primary-foreground: 0 0% 98%;
+    
+    /* Verde neon brilhante para destaques */
+    --primary-glow: 82 100% 50%;
+    --primary-glow-intense: 82 100% 60%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 82 82% 85%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 82 20% 55%;
+
+    --accent: 82 82% 21%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 82 50% 20%;
+    --input: 82 50% 20%;
+    --ring: 82 82% 21%;
+
+    --radius: 0.25rem;
+
+    /* Gradientes militares futuristas */
+    --gradient-military: linear-gradient(135deg, hsl(82 82% 21%) 0%, hsl(82 100% 15%) 100%);
+    --gradient-neon: linear-gradient(135deg, hsl(82 100% 50%) 0%, hsl(82 82% 21%) 100%);
+    --gradient-tactical: linear-gradient(180deg, hsl(0 0% 3%) 0%, hsl(0 0% 8%) 100%);
+    
+    /* Sombras e glows */
+    --shadow-glow: 0 0 20px hsl(82 100% 50% / 0.3);
+    --shadow-glow-intense: 0 0 40px hsl(82 100% 50% / 0.5);
+    --shadow-tactical: 0 4px 20px hsl(0 0% 0% / 0.8);
+    
+    /* Transições suaves */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-glow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Animações militares futuristas */
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px hsl(82 100% 50% / 0.3);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 40px hsl(82 100% 50% / 0.6);
+  }
+}
+
+@keyframes grid-fade {
+  0%, 100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes text-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px hsl(82 100% 50% / 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px hsl(82 100% 50% / 0.8);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Scrollbar personalizado */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary-glow));
+  }
+}
+
+/* Classes utilitárias personalizadas */
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--primary-glow) / 0.5);
+  }
+
+  .text-glow-intense {
+    text-shadow: 0 0 20px hsl(var(--primary-glow) / 0.8);
+  }
+
+  .border-glow {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 10px hsl(var(--primary-glow) / 0.3);
+  }
+
+  .border-glow-intense {
+    border-color: hsl(var(--primary-glow));
+    box-shadow: 0 0 20px hsl(var(--primary-glow) / 0.5);
+  }
+
+  .bg-gradient-military {
+    background: var(--gradient-military);
+  }
+
+  .bg-gradient-neon {
+    background: var(--gradient-neon);
+  }
+
+  .bg-gradient-tactical {
+    background: var(--gradient-tactical);
+  }
+
+  .animate-scan {
+    animation: scan-line 3s linear infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-grid-fade {
+    animation: grid-fade 4s ease-in-out infinite;
+  }
+
+  .animate-radar {
+    animation: radar-sweep 4s linear infinite;
+  }
+
+  .animate-text-glow {
+    animation: text-glow 3s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 70s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
